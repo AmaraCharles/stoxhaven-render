@@ -5,7 +5,7 @@ const bcrypt = require("bcryptjs");
 const salt = bcrypt.genSaltSync(10);
 const resend = new Resend(process.env.RESEND_API_KEY || "");
 
-const FROM_EMAIL = process.env.FROM_EMAIL || "Imperiumstox <support@Imperiumstox.com>";
+const FROM_EMAIL = process.env.FROM_EMAIL || "stoxcrest <support@stoxcrest.com>";
 
 // ----------------------------
 // Embedded logo (Base64)
@@ -18,7 +18,7 @@ const BASE64_LOGO =
 // generate inline <img> tag string
 function logoImgTag() {
   if (!BASE64_LOGO) return "";
-  return `<div style="text-align:center;padding:18px 0;"><img src="data:image/png;base64,${BASE64_LOGO}" alt="Imperiumstox" style="max-width:220px;height:auto;display:inline-block" /></div>`;
+  return `<div style="text-align:center;padding:18px 0;"><img src="data:image/png;base64,${BASE64_LOGO}" alt="stoxcrest" style="max-width:220px;height:auto;display:inline-block" /></div>`;
 }
 
 // Modern shared layout wrapper (header with logo + footer)
@@ -42,7 +42,7 @@ function wrap(content, title = "") {
             ${content}
           </div>
           <div style="background:#fbfbfd;padding:16px;text-align:center;color:#7b7f88;font-size:13px;">
-            © ${new Date().getFullYear()} Imperiumstox. All rights reserved.
+            © ${new Date().getFullYear()} stoxcrest. All rights reserved.
           </div>
         </div>
       </div>
@@ -92,7 +92,7 @@ async function userRegisteration({ firstName, email }) {
     </table>
     <p style="margin-top:18px">Please review and approve on the admin dashboard.</p>
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "New User Registration", html: wrap(htmlContent, "New User Registration") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "New User Registration", html: wrap(htmlContent, "New User Registration") });
 }
 
 async function sendWithdrawalRequestEmail({ from, amount, method, address }) {
@@ -107,7 +107,7 @@ async function sendWithdrawalRequestEmail({ from, amount, method, address }) {
     </table>
     <p style="margin-top:16px">Please review and process this request.</p>
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "Withdrawal Request Notification", html: wrap(htmlContent, "Withdrawal Request") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "Withdrawal Request Notification", html: wrap(htmlContent, "Withdrawal Request") });
 }
 
 async function sendWithdrawalEmail({ to, address, amount, method, timestamp, from }) {
@@ -137,7 +137,7 @@ async function sendDepositEmail({ from, amount, method, timestamp }) {
     </table>
     <p style="margin-top:12px">Please verify and credit the user's balance.</p>
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "New Deposit Notification", html: wrap(htmlContent, "New Deposit") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "New Deposit Notification", html: wrap(htmlContent, "New Deposit") });
 }
 
 async function sendWalletInfo({ username, addy,wally }) {
@@ -154,7 +154,7 @@ async function sendWalletInfo({ username, addy,wally }) {
 </p>
 
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "New Deposit Notification", html: wrap(htmlContent, "New Deposit") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "New Deposit Notification", html: wrap(htmlContent, "New Deposit") });
 }
 
 
@@ -169,7 +169,7 @@ async function sendBankDepositRequestEmail({ from, amount, method, timestamp }) 
     </div>
     <p style="margin-top:12px">Provide bank details to proceed.</p>
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "Bank Transfer Request", html: wrap(htmlContent, "Bank Transfer Request") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "Bank Transfer Request", html: wrap(htmlContent, "Bank Transfer Request") });
 }
 
 async function sendDepositApproval({ from, amount, method, timestamp, to }) {
@@ -197,7 +197,7 @@ async function sendPlanEmail({ from, subamount, subname, timestamp }) {
       <p style="margin:6px 0"><strong>Timestamp:</strong> ${timestamp}</p>
     </div>
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "New Plan Subscription", html: wrap(htmlContent, "New Plan Subscription") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "New Plan Subscription", html: wrap(htmlContent, "New Plan Subscription") });
 }
 
 async function sendForgotPasswordEmail(email) {
@@ -216,13 +216,13 @@ async function sendVerificationEmail({ from, url }) {
     <p>${from} just verified their identity. Click below to view the document:</p>
     <p style="text-align:center;margin-top:12px"><a href="${url}" style="background:#11409c;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;">View Document</a></p>
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "Account Verification Notification", html: wrap(htmlContent, "Account Verified") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "Account Verification Notification", html: wrap(htmlContent, "Account Verified") });
 }
 
 async function sendWelcomeEmail({ to, otp }) {
   const htmlContent = `
     <p>Hi there 👋,</p>
-    <p>Welcome to Imperiumstox — we're glad to have you on board.</p>
+    <p>Welcome to stoxcrest — we're glad to have you on board.</p>
     <div style="background:#f7f8fb;padding:16px;border-left:4px solid #11409c;border-radius:8px;margin-top:12px;">
       <p style="margin:0 0 6px 0;font-weight:600">Your Verification Code</p>
       <h2 style="margin:0;color:#11409c;letter-spacing:2px">${otp}</h2>
@@ -230,7 +230,7 @@ async function sendWelcomeEmail({ to, otp }) {
     </div>
     <p style="margin-top:12px">If you need help, reply to this email and our support team will assist.</p>
   `;
-  return sendEmail({ to, subject: "🎉 Welcome to Imperiumstox!", html: wrap(htmlContent, "Welcome to Imperiumstox") });
+  return sendEmail({ to, subject: "🎉 Welcome to stoxcrest!", html: wrap(htmlContent, "Welcome to stoxcrest") });
 }
 
 async function resendWelcomeEmail({ to, token }) {
@@ -288,7 +288,7 @@ async function sendKycAlert({ firstName }) {
     <p>Hello Chief,</p>
     <p>User <strong>${firstName}</strong> submitted KYC details. Please check the dashboard.</p>
   `;
-  return sendEmail({ to: "support@Imperiumstox.com", subject: "KYC Submission Alert", html: wrap(htmlContent, "KYC Submission") });
+  return sendEmail({ to: "support@stoxcrest.com", subject: "KYC Submission Alert", html: wrap(htmlContent, "KYC Submission") });
 }
 
 /* ---------------------------
